@@ -31,3 +31,32 @@ $authenticationResponse = $client->authentication()
   ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
   ->authenticate();
 ```
+
+> **Note** that `verificationCode` should be displayed on the web page or some sort of web service, so that the person signing through the Smart-ID mobile app can verify if the verification code displayed on the phone matches with the one shown on the web page.
+
+In addition to national identity there is also possibilty to authenticate with document number:
+```php
+$documentNumber = 'PNOEE-1111111111-XXXX-XX';
+
+$authenticationHash = AuthenticationHash::generate();
+
+$verificationCode = $authenticationHash->calculateVerificationCode();
+
+$authenticationResponse = $client->authentication()
+  ->createAuthentication()
+  ->withDocumentNumber( $documentNumber )
+  ->withAuthenticationHash( $authenticationHash )
+  ->withCertificateLevel( CertificateLevelCode::QUALIFIED )
+  ->authenticate();
+```
+
+### Validating the authentication response
+```php
+$authenticationResponseValidator = new AuthenticationResponseValidator();
+$authenticationResult = $authenticationResponseValidator->validate( $authenticationResponse );
+// authentication validity result
+$isValid = $authenticationResult->isValid();
+
+// When the result is not valid then the reason(s) for invalidity are obtainable like this:
+$errors = $authenticationResult->getErrors();
+```
