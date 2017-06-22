@@ -71,4 +71,8 @@ $isValid = $authenticationResult->isValid();
 $errors = $authenticationResult->getErrors();
 ```
 
+`AuthenticationResponseValidator` accepts path to the location, where directory with trusted certs is located.
+
+Example path to resource directory: `$resourceLocation = '/path/to/resource';` where it will look for directory named `trusted_certificates` and read certs from there. If no path is specified it will take trusted certs, that are provided by client itself. They are located at `src/resources/trusted_certificates`
+
 [[Next (Handling intentional exceptions) ►|Handling intentional exceptions]]
