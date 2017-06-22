@@ -1,3 +1,5 @@
+[[Next (Handling intentional exceptions) ►|Handling intentional exceptions]]
+
 # How to use it
 Here are examples of authentication with Smart-ID PHP client
 
@@ -60,3 +62,5 @@ $isValid = $authenticationResult->isValid();
 // When the result is not valid then the reason(s) for invalidity are obtainable like this:
 $errors = $authenticationResult->getErrors();
 ```
+
+[[Next (Handling intentional exceptions) ►|Handling intentional exceptions]]
