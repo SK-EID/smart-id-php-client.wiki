@@ -1,9 +1,17 @@
 # How to use it
 Here are examples of authentication with Smart-ID PHP client
 
+## Make it available for your application
+```php
+require_once __DIR__ . '/vendor/autoload.php';
+```
+
 ## Example of configuring the client
 ```php
 use Sk\SmartId\Client;
+use Sk\SmartId\Api\Data\NationalIdentity;
+use Sk\SmartId\Api\Data\AuthenticationHash;
+use Sk\SmartId\Api\Data\CertificateLevelCode;
 
 // Client setup. Note that these values are demo environment specific.
 $client = new Client();
@@ -52,6 +60,8 @@ $authenticationResponse = $client->authentication()
 
 ### Validating the authentication response
 ```php
+use Sk\SmartId\Api\AuthenticationResponseValidator;
+
 $authenticationResponseValidator = new AuthenticationResponseValidator();
 $authenticationResult = $authenticationResponseValidator->validate( $authenticationResponse );
 // authentication validity result
