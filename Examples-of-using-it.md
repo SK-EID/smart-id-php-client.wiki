@@ -32,12 +32,17 @@ $authenticationHash = AuthenticationHash::generate();
 
 $verificationCode = $authenticationHash->calculateVerificationCode();
 
-$authenticationResponse = $client->authentication()
-  ->createAuthentication()
-  ->withNationalIdentity( $identity ) // or with document number: ->withDocumentNumber( 'PNOEE-1111111111-XXXX-XX' )
-  ->withAuthenticationHash( $authenticationHash )
-  ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
-  ->authenticate();
+try
+{
+  $authenticationResponse = $client->authentication()
+    ->createAuthentication()
+    ->withNationalIdentity( $identity ) // or with document number: ->withDocumentNumber( 'PNOEE-1111111111-XXXX-XX' )
+    ->withAuthenticationHash( $authenticationHash )
+    ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
+    ->authenticate();
+catch (SmartIdException $e) {
+  // Handle exception (can happen due to timeout or user refused or ...)
+}
 ```
 
 > **Note** that `verificationCode` should be displayed on the web page or some sort of web service, so that the person signing through the Smart-ID mobile app can verify if the verification code displayed on the phone matches with the one shown on the web page.
@@ -50,12 +55,17 @@ $authenticationHash = AuthenticationHash::generate();
 
 $verificationCode = $authenticationHash->calculateVerificationCode();
 
-$authenticationResponse = $client->authentication()
-  ->createAuthentication()
-  ->withDocumentNumber( $documentNumber )
-  ->withAuthenticationHash( $authenticationHash )
-  ->withCertificateLevel( CertificateLevelCode::QUALIFIED )
-  ->authenticate();
+try
+{
+  $authenticationResponse = $client->authentication()
+    ->createAuthentication()
+    ->withDocumentNumber( $documentNumber )
+    ->withAuthenticationHash( $authenticationHash )
+    ->withCertificateLevel( CertificateLevelCode::QUALIFIED )
+    ->authenticate();
+catch (SmartIdException $e) {
+  // Handle exception (can happen due to timeout or user refused or ...)
+}
 ```
 
 ### Validating the authentication response
