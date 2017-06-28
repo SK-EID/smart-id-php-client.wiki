@@ -41,7 +41,7 @@ try
     ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
     ->authenticate();
 catch (SmartIdException $e) {
-  // Handle exception (can happen due to timeout or user refused or ...)
+  // Handle exception (more on exceptions in "Handling intentional exceptions")
 }
 ```
 
@@ -64,7 +64,7 @@ try
     ->withCertificateLevel( CertificateLevelCode::QUALIFIED )
     ->authenticate();
 catch (SmartIdException $e) {
-  // Handle exception (can happen due to timeout or user refused or ...)
+  // Handle exception (more on exceptions in "Handling intentional exceptions")
 }
 ```
 
