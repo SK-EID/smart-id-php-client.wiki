@@ -68,6 +68,58 @@ catch (SmartIdException $e) {
 }
 ```
 
+### Getting the authentication response (manually)
+#### Requesting sessionId separately
+```php
+// Consists of country and personal identity code
+$identity = new NationalIdentity( 'EE', '31111111111' );
+
+// For security reasons a new hash value must be created for each new authentication request
+$authenticationHash = AuthenticationHash::generate();
+
+$verificationCode = $authenticationHash->calculateVerificationCode();
+
+try
+{
+  $sessionId = $client->authentication()
+    ->createAuthentication()
+    ->withNationalIdentity( $identity ) // or with document number: ->withDocumentNumber( 'PNOEE-1111111111-XXXX-XX' )
+    ->withAuthenticationHash( $authenticationHash )
+    ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
+    ->startAuthenticationAndReturnSessionId();
+}
+catch (SmartIdException $e) {
+  // Handle exception (more on exceptions in "Handling intentional exceptions")
+}
+```
+
+#### Requesting authentication response with sessionId and authenticationHash/signableData
+```php
+$authenticationResponse = null;
+
+try
+{
+  for ( $i = 0; $i <= 10; $i++ )
+  {
+    $authenticationResponse = $this->client->authentication()
+        ->createSessionStatusFetcher()
+        ->withSessionId( $sessionId )
+        ->withAuthenticationHash( $authenticationHash )
+        ->withSessionStatusResponseSocketTimeoutMs( 10000 )
+        ->getAuthenticationResponse();
+
+    if ( !$authenticationResponse->isRunningState() )
+    {
+      break;
+    }
+    sleep( 5 );
+  }
+}
+catch (SmartIdException $e) {
+  // Handle exception (more on exceptions in "Handling intentional exceptions")
+}
+```
+
 ### Validating the authentication response
 ```php
 use Sk\SmartId\Api\AuthenticationResponseValidator;
