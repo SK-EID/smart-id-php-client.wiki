@@ -40,6 +40,7 @@ try
     ->withAuthenticationHash( $authenticationHash )
     ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
     ->authenticate();
+}
 catch (SmartIdException $e) {
   // Handle exception (more on exceptions in "Handling intentional exceptions")
 }
@@ -63,6 +64,7 @@ try
     ->withAuthenticationHash( $authenticationHash )
     ->withCertificateLevel( CertificateLevelCode::QUALIFIED )
     ->authenticate();
+}
 catch (SmartIdException $e) {
   // Handle exception (more on exceptions in "Handling intentional exceptions")
 }
