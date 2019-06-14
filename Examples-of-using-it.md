@@ -25,7 +25,7 @@ $client
 ### Getting the authentication response
 ```php
 // Consists of country and personal identity code
-$identity = new NationalIdentity( 'EE', '31111111111' );
+$identity = new NationalIdentity( 'EE', '10101010005' );
 
 // For security reasons a new hash value must be created for each new authentication request
 $authenticationHash = AuthenticationHash::generate();
@@ -36,7 +36,7 @@ try
 {
   $authenticationResponse = $client->authentication()
     ->createAuthentication()
-    ->withNationalIdentity( $identity ) // or with document number: ->withDocumentNumber( 'PNOEE-1111111111-XXXX-XX' )
+    ->withNationalIdentity( $identity ) // or with document number: ->withDocumentNumber( 'PNOEE-10101010005-Z1B2-Q' )
     ->withAuthenticationHash( $authenticationHash )
     ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
     ->authenticate();
@@ -50,7 +50,7 @@ catch (SmartIdException $e) {
 
 In addition to national identity there is also possibilty to authenticate with document number:
 ```php
-$documentNumber = 'PNOEE-1111111111-XXXX-XX';
+$documentNumber = 'PNOEE-10101010005-Z1B2-Q';
 
 $authenticationHash = AuthenticationHash::generate();
 
@@ -74,7 +74,7 @@ catch (SmartIdException $e) {
 #### Requesting sessionId separately
 ```php
 // Consists of country and personal identity code
-$identity = new NationalIdentity( 'EE', '31111111111' );
+$identity = new NationalIdentity( 'EE', '10101010005' );
 
 // For security reasons a new hash value must be created for each new authentication request
 $authenticationHash = AuthenticationHash::generate();
@@ -85,7 +85,7 @@ try
 {
   $sessionId = $client->authentication()
     ->createAuthentication()
-    ->withNationalIdentity( $identity ) // or with document number: ->withDocumentNumber( 'PNOEE-1111111111-XXXX-XX' )
+    ->withNationalIdentity( $identity ) // or with document number: ->withDocumentNumber( 'PNOEE-10101010005-Z1B2-Q' )
     ->withAuthenticationHash( $authenticationHash )
     ->withCertificateLevel( CertificateLevelCode::QUALIFIED ) // Certificate level can either be "QUALIFIED" or "ADVANCED"
     ->startAuthenticationAndReturnSessionId();
@@ -138,5 +138,8 @@ $errors = $authenticationResult->getErrors();
 `AuthenticationResponseValidator` accepts path to the location, where directory with trusted certs is located.
 
 Example path to resource directory: `$resourceLocation = '/path/to/resource';` where it will look for directory named `trusted_certificates` and read certs from there. If no path is specified it will take trusted certs, that are provided by client itself. They are located at `src/resources/trusted_certificates`
+
+## Test accounts
+[Test accounts for automated testing](https://github.com/SK-EID/smart-id-documentation/wiki/Environment-technical-parameters#test-accounts-for-automated-testing)
 
 [[Next (Handling intentional exceptions) ►|Handling intentional exceptions]]
