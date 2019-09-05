@@ -9,6 +9,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 ## Example of configuring the client
 ```php
 use Sk\SmartId\Client;
+use Sk\SmartId\Exception\SmartIdException;
 use Sk\SmartId\Api\Data\NationalIdentity;
 use Sk\SmartId\Api\Data\AuthenticationHash;
 use Sk\SmartId\Api\Data\CertificateLevelCode;
